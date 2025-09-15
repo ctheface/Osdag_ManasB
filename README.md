@@ -1,4 +1,4 @@
-Prism Viewer – Web App with Plugin Support
+# Prism Viewer – Web App with Plugin Support
 
 Overview
 Prism Viewer is a modular web application for calculating and visualizing 3D shapes. It has a React frontend, a Django REST API backend, and a simple plugin interface so new shapes can be added (example: Cylinder).
