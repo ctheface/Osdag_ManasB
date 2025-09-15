@@ -1,9 +1,7 @@
-[tool]
-name = "pytest"
-args = [
-    "--ds=prism_backend.settings",
-    "--reuse-db",
-]
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "prism_backend.settings"
+python_files = "tests.py test_*.py *_tests.py"
+addopts = "--reuse-db"
 pythonpath = ["backend"]
 testpaths = ["backend"]
 

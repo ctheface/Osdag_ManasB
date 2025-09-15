@@ -57,19 +57,14 @@ export default function PrismSelector({ selection, onShapeChange, onParamsChange
     ];
     for (const url of urls) {
       try {
-        console.log(`[DEBUG] Fetching plugins from: ${url}`);
         const res = await fetch(url);
-        console.log(`[DEBUG] Response status: ${res.status}`);
         if (!res.ok) continue;
         const data = await res.json();
-        console.log('[DEBUG] Fetched data:', data);
         if (data && data.plugins) {
           setAvailablePlugins(data.plugins);
-          console.log('[DEBUG] Plugins state updated.');
           return;
         }
       } catch (error) {
-        console.error(`[DEBUG] Fetch error for ${url}:`, error);
         /* try next */
       }
     }
@@ -83,8 +78,6 @@ export default function PrismSelector({ selection, onShapeChange, onParamsChange
     window.addEventListener('focus', onFocus);
     return () => window.removeEventListener('focus', onFocus);
   }, []);
-
-  console.log('[DEBUG] Rendering with available plugins:', availablePlugins);
 
   async function handleInstall() {
     if (!installSource.trim()) return;
@@ -105,8 +98,8 @@ export default function PrismSelector({ selection, onShapeChange, onParamsChange
   return (
     <div>
       <div className="field" style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
-        <label>Shape</label>
-        <select value={shape} onChange={handleShapeChange}>
+        <label htmlFor="shape-selector">Shape</label>
+        <select id="shape-selector" value={shape} onChange={handleShapeChange}>
           {Object.keys(availablePlugins).map(key => (
             <option key={key} value={key}>{key}</option>
           ))}
@@ -116,8 +109,9 @@ export default function PrismSelector({ selection, onShapeChange, onParamsChange
 
       {fields.map(f => (
         <div className="field" key={f.key}>
-          <label>{f.label}</label>
+          <label htmlFor={`param-${f.key}`}>{f.label}</label>
           <input
+            id={`param-${f.key}`}
             type="number"
             step="0.1"
             value={inputValues[f.key] ?? ""}
@@ -125,14 +119,6 @@ export default function PrismSelector({ selection, onShapeChange, onParamsChange
           />
         </div>
       ))}
-
-      <div className="field" style={{ marginTop: 12 }}>
-        <label>Install plugin (pip or Git URL)</label>
-        <div style={{ display: "flex", gap: 8 }}>
-          <input placeholder="e.g. git+https://... or package-name" value={installSource} onChange={e => setInstallSource(e.target.value)} />
-          <button disabled={installing} onClick={handleInstall}>{installing ? "Installing..." : "Install"}</button>
-        </div>
-      </div>
     </div>
   );
 }
