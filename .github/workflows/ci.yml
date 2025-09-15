@@ -27,7 +27,8 @@ jobs:
         pip install -r backend/requirements.txt
 
     - name: Run backend tests
-      run: pytest backend/
+      run: pytest
+      working-directory: ./backend
 
   frontend-test:
     runs-on: ubuntu-latest
@@ -42,10 +43,12 @@ jobs:
         node-version: '20'
 
     - name: Install dependencies
-      run: npm ci --prefix frontend
+      run: npm ci
+      working-directory: ./frontend
 
     - name: Run frontend tests
-      run: npm test --prefix frontend
+      run: npm test
+      working-directory: ./frontend
 
   build-docker-images:
     runs-on: ubuntu-latest
