@@ -5,4 +5,5 @@ args = [
     "--reuse-db",
 ]
 pythonpath = ["backend"]
+testpaths = ["backend"]
 
