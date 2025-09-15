@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: shape-cylinder
+Version: 0.1.0
+Summary: Cylinder shape plugin for Prism Viewer
+Author: Your Name
+Requires-Python: >=3.10
